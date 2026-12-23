@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工位续命游乐场 · Genki 前置互动 Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="btnHome" role="button" tabindex="0">
+        <span class="brand-dot"></span>
+        <span>工位续命游乐场</span>
+        <span class="brand-tag">Genki Web Demo</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="btnCameraStatus" title="点击开启或重连摄像头">
+          <span class="status-dot" id="cameraDot"></span>
+          <span id="cameraStatusText">未开启摄像头</span>
+        </button>
+        <button class="pill-btn icon-only" id="btnMute" title="音效开关">🔊</button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <main class="view active" id="viewLobby">
+      <section class="hero">
+        <div class="hero-kicker">坐着快睡着了？先别急着打卡运动</div>
+        <h1>挑一个 <span class="accent">合法发疯</span> 的 30 秒小游戏</h1>
+        <p class="hero-sub">
+          专为电脑前疲倦打工人设计。开启本地摄像头即可体感开玩（支持键鼠兜底），玩完再看看你刚才顺手干了什么。
+        </p>
+        <div class="privacy-note">
+          <span>🔒</span>
+          <span>隐私承诺：摄像头画面与自定义老板头像<strong>仅在你的浏览器本地计算</strong>，不会上传到任何服务器。</span>
+        </div>
+      </section>
+
+      <section class="game-grid" id="gameGrid">
+        <article class="game-card" data-game="punch">
+          <div class="card-top">
+            <span class="card-emoji">🥊</span>
+            <span class="card-badge badge-coral">体感出拳 · PK</span>
+          </div>
+          <h2>暴揍老板 PK</h2>
+          <p>随机匹配摸鱼搭子，轮流出拳攒分。可给对方贴上卡通「老板 / 甲方」面具，也支持本地传图。</p>
+          <div class="card-meta">
+            <span>⏱ 35 秒</span>
+            <span>📷 挥拳识别</span>
+            <span>⌨ A / D 兜底</span>
+          </div>
+          <button class="btn-primary card-cta">立即匹配开揍 →</button>
+        </article>
+
+        <article class="game-card" data-game="blame">
+          <div class="card-top">
+            <span class="card-emoji">🍳</span>
+            <span class="card-badge badge-amber">偏头 / 挥手</span>
+          </div>
+          <h2>甩锅大作战</h2>
+          <p>「在吗」「再改一版」「对齐颗粒度」全朝你飞过来了！偏头或挥手把这些锅精准顶回去。</p>
+          <div class="card-meta">
+            <span>⏱ 35 秒</span>
+            <span>📷 左右上区识别</span>
+            <span>⌨ ← ↑ → 兜底</span>
+          </div>
+          <button class="btn-primary card-cta">上线开始甩锅 →</button>
+        </article>
+
+        <article class="game-card" data-game="stretch">
+          <div class="card-top">
+            <span class="card-emoji">🙆</span>
+            <span class="card-badge badge-mint">红灯绿灯</span>
+          </div>
+          <h2>偷摸伸懒腰</h2>
+          <p>老板背身（绿灯）赶紧举手伸懒腰偷分；老板回头（红灯）立刻定格假装看文档，动了就扣分！</p>
+          <div class="card-meta">
+            <span>⏱ 35 秒</span>
+            <span>📷 举手 & 静止检测</span>
+            <span>⌨ 按住空格兜底</span>
+          </div>
+          <button class="btn-primary card-cta">趁老板没看 →</button>
+        </article>
+
+        <article class="game-card" data-game="calm">
+          <div class="card-top">
+            <span class="card-emoji">😮‍💨</span>
+            <span class="card-badge badge-violet">呼吸稳心态</span>
+          </div>
+          <h2>对线降压</h2>
+          <p>对手疯狂输出职场画饼语录！保持头部稳定、跟着节拍深吸长呼压住怒气条，谁先破防谁输。</p>
+          <div class="card-meta">
+            <span>⏱ 36 秒</span>
+            <span>📷 稳态检测</span>
+            <span>⌨ 按住空格同步呼气</span>
+          </div>
+          <button class="btn-primary card-cta">试试谁先破防 →</button>
+        </article>
+      </section>
+    </main>
+
+    <!-- MATCHMAKING VIEW -->
+    <section class="view" id="viewMatch">
+      <div class="match-panel">
+        <div class="match-spinner" id="matchSpinner"></div>
+        <h2 id="matchTitle">正在随机匹配摸鱼搭子…</h2>
+        <p class="match-sub" id="matchSub">寻找同样不想干活的打工人</p>
+        <div class="match-vs" id="matchVs">
+          <div class="fighter-card">
+            <div class="fighter-avatar">🧑‍💻</div>
+            <div class="fighter-name">你（带薪摸鱼中）</div>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="fighter-card" id="matchOpponentCard">
+            <div class="fighter-avatar" id="matchOppAvatar">❓</div>
+            <div class="fighter-name" id="matchOppName">匹配中…</div>
+            <div class="fighter-tag" id="matchOppTag"></div>
+          </div>
+        </div>
+
+        <div class="mask-picker hidden" id="maskPicker">
+          <div class="mask-label">给对手换张脸（仅本地渲染，分享图自动打码）：</div>
+          <div class="mask-options" id="maskOptions"></div>
+          <label class="upload-mask-btn">
+            📁 本地上传老板/甲方照片
+            <input type="file" id="customFaceInput" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="camera-gate" id="cameraGate">
+          <p class="gate-hint" id="gateHint">建议开启摄像头以获得最佳体感体验（仅在本地处理）</p>
+          <div class="gate-actions">
+            <button class="btn-primary" id="btnEnableAndStart">📷 开启摄像头并开始</button>
+            <button class="btn-ghost" id="btnFallbackStart">先用键鼠模式体验</button>
+          </div>
+        </div>
+        <button class="link-btn" id="btnCancelMatch">返回大厅</button>
+      </div>
+    </section>
+
+    <!-- ARENA VIEW -->
+    <section class="view" id="viewArena">
+      <div class="arena-hud">
+        <button class="pill-btn" id="btnExitArena">← 退出</button>
+        <div class="hud-center">
+          <div class="hud-timer" id="hudTimer">35</div>
+          <div class="hud-game-title" id="hudGameTitle">暴揍老板 PK</div>
+        </div>
+        <div class="hud-score-box">
+          <span class="score-label">得分</span>
+          <span class="score-num" id="hudScore">0</span>
+        </div>
+      </div>
+
+      <div class="arena-layout">
+        <!-- Player Webcam Stage -->
+        <div class="stage-wrap">
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <canvas id="stageCanvas" width="640" height="480"></canvas>
+          <div class="stage-banner" id="stageBanner"></div>
+          <div class="control-bar">
+            <span class="mode-pill" id="modePill">📷 体感识别中</span>
+            <label class="sens-label">
+              灵敏度
+              <input type="range" id="sensitivitySlider" min="0.6" max="2.2" step="0.1" value="1.2" />
+            </label>
+            <span class="key-hint" id="keyHint">键盘 A/D 也可出拳</span>
+          </div>
+        </div>
+
+        <!-- Simulated Opponent Panel -->
+        <aside class="opponent-panel">
+          <div class="opp-header">
+            <div class="opp-face-wrap" id="oppFaceWrap">
+              <div class="opp-face-emoji" id="oppFaceEmoji">🤡</div>
+              <img class="opp-face-img hidden" id="oppFaceImg" alt="对手自定义头像" />
+              <div class="opp-hit-flash hidden" id="oppHitFlash"></div>
+            </div>
+            <div class="opp-info">
+              <div class="opp-name" id="oppName">画饼总监·Kevin</div>
+              <div class="opp-status" id="oppStatus">在线摸鱼中</div>
+            </div>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span id="oppMeterLabel">对手血量 / 心态</span>
+              <span id="oppMeterVal">100%</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill fill-coral" id="oppMeterFill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-head">
+              <span id="playerMeterLabel">我的状态</span>
+              <span id="playerMeterVal">0</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill fill-mint" id="playerMeterFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="opp-bubble" id="oppBubble">
+            “来啊，今天谁先累倒谁请奶茶！”
+          </div>
+
+          <div class="live-feed" id="liveFeed"></div>
+
+          <!-- Optional quick-tap fallback buttons inside opponent panel -->
+          <div class="touch-controls" id="touchControls"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT & TWIST REVEAL VIEW -->
+    <section class="view" id="viewResult">
+      <div class="result-card">
+        <div class="result-badge" id="resultBadge">🏆 对局结束</div>
+        <h2 id="resultHeadline">你刚暴揍了老板 38 拳！</h2>
+        <div class="result-sub" id="resultSub">击败了今日 91% 的带薪摸鱼党</div>
+
+        <div class="share-preview" id="sharePreview">
+          <div class="share-emoji-row" id="shareEmojiRow">🥊🥊🔥🥊💥</div>
+          <div class="share-caption" id="shareCaption">零剧透战绩串已生成，可复制发群挑衅同事</div>
+          <button class="pill-btn" id="btnCopyShare">📋 复制战绩串</button>
+        </div>
+
+        <div class="twist-box">
+          <div class="twist-kicker">✨ 顺带告诉你一个彩蛋</div>
+          <h3 id="twistTitle">你刚才其实完成了一组「无接触轻空击」</h3>
+          <p id="twistDesc">连续出拳带动了肩袖、上背和胸椎左右转动，刚刚那 35 秒比刷短视频提神多了。</p>
+          <div class="twist-stats" id="twistStats"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-mint" id="btnOpenGenki">趁热接上 90 秒收尾拉伸（Genki） →</button>
+          <div class="result-secondary">
+            <button class="btn-primary" id="btnPlayAgain">再来一局</button>
+            <button class="btn-ghost" id="btnBackToLobby">换个游戏玩</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENKI 90S COOLDOWN (BEND-STYLE) VIEW -->
+    <section class="view" id="viewGenki">
+      <div class="genki-panel">
+        <div class="genki-header">
+          <div>
+            <div class="genki-kicker">GENKI WEB · 坐姿静音收尾卡</div>
+            <h2 id="genkiRoutineTitle">90 秒工位重启包</h2>
+          </div>
+          <button class="pill-btn" id="btnCloseGenki">结束并返回</button>
+        </div>
+
+        <div class="genki-progress-row" id="genkiStepDots"></div>
+
+        <div class="genki-stage">
+          <div class="genki-visual" id="genkiVisual">🙆</div>
+          <div class="genki-move-name" id="genkiMoveName">坐姿胸背打开</div>
+          <p class="genki-move-tip" id="genkiMoveTip">双手放脑后或扶椅背，轻轻呼气展开胸口，不耸肩。</p>
+          <div class="genki-timer" id="genkiTimer">00:30</div>
+          <div class="genki-bar-track">
+            <div class="genki-bar-fill" id="genkiBarFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="genki-controls">
+          <button class="btn-ghost" id="btnGenkiPrev">上一步</button>
+          <button class="btn-primary" id="btnGenkiToggle">暂停</button>
+          <button class="btn-ghost" id="btnGenkiNext">下一步</button>
+        </div>
+
+        <p class="genki-safety">轻柔低强度提示：如有急性不适或新发疼痛，请立即停下来休息。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden processing canvas for pure-JS webcam motion detection -->
+  <canvas id="motionCanvas" width="160" height="120" hidden></canvas>
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./audio.js"></script>
+  <script src="./camera.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

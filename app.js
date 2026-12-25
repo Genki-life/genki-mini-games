@@ -1,6 +1,8 @@
-// 工位续命游乐场 · Genki Web 前置互动 Demo
+// 工位续命游乐场 · Genki 像素办公室 (Retro Pixel Art Edition)
 (() => {
   const $ = (id) => document.getElementById(id);
+  const PA = window.PixelArt;
+  const PAL = PA.PAL;
 
   // ----- Data & Config -----
   const BOSS_MASKS = [
@@ -44,26 +46,28 @@
     punch: {
       id: "punch",
       title: "暴揍老板 PK",
+      workerTitle: "带薪出拳大师",
       duration: 35,
-      keyHint: "键盘 A / D 或点击下方按钮出拳",
-      oppMeterLabel: "老板血量",
+      keyHint: "挥动双手出拳，或按 A / D",
+      oppMeterLabel: "对手血量",
       playerMeterLabel: "连击气势",
       reveal: {
         title: "你刚才其实完成了一组「无接触轻空击」",
-        desc: "左右交替出拳会自然带动肩袖、上背与胸椎转动，促进上半身血液循环，比刷短视频提神多了。",
+        desc: "左右交替出拳带动了肩袖、上背与胸椎转动，促进上半身血液循环，比刷短视频提神多了。",
         category: "第 5 类 · 提神与情绪宣泄",
       },
       genkiMoves: [
-        { emoji: "🙆", name: "坐姿胸背打开", tip: "双手放脑后或椅背，呼气轻轻打开胸口，感受肩前放松。", sec: 30 },
-        { emoji: "🤷", name: "慢速耸肩卸力", tip: "吸气时双肩轻提向耳朵，呼气一口气彻底沉下来，重复 5 次。", sec: 30 },
-        { emoji: "🤸", name: "坐姿左右轻转", tip: "一手扶椅子扶手，另一手轻搭膝盖，吐气轻柔转向上身后方。", sec: 30 },
+        { pose: "stretch", name: "坐姿胸背打开", tip: "双手放脑后或椅背，呼气轻轻打开胸口，感受肩前放松。", sec: 30 },
+        { pose: "idle", name: "慢速耸肩卸力", tip: "吸气时双肩轻提向耳朵，呼气一口气彻底沉下来，重复 5 次。", sec: 30 },
+        { pose: "deflect", name: "坐姿左右轻转", tip: "一手扶椅子扶手，另一手轻搭膝盖，吐气轻柔转向上身后方。", sec: 30 },
       ],
     },
     blame: {
       id: "blame",
       title: "甩锅大作战",
+      workerTitle: "甩锅守门员",
       duration: 35,
-      keyHint: "键盘 ← ↑ → 或偏头 / 挥手顶飞飞锅",
+      keyHint: "偏头 / 挥手顶锅，或按 ← ↑ →",
       oppMeterLabel: "对手接锅压力",
       playerMeterLabel: "甩锅手感",
       reveal: {
@@ -72,16 +76,17 @@
         category: "第 2 类 · 拉伸与松解",
       },
       genkiMoves: [
-        { emoji: "😌", name: "颈侧轻柔倾斜", tip: "右耳轻轻靠近右肩，左肩往下沉，不强拉，呼吸 3 次后换边。", sec: 30 },
-        { emoji: "🔄", name: "双腕画圈放松", tip: "握空拳或张开五指，手腕慢慢顺时针、逆时针各转 8 圈。", sec: 30 },
-        { emoji: "👀", name: "眼眶远眺松弛", tip: "视线离开屏幕看远处 5 秒，再闭眼轻按眉骨与太阳穴。", sec: 30 },
+        { pose: "calm", name: "颈侧轻柔倾斜", tip: "右耳轻轻靠近右肩，左肩往下沉，不强拉，呼吸 3 次后换边。", sec: 30 },
+        { pose: "deflect", name: "双腕画圈放松", tip: "握空拳或张开五指，手腕慢慢顺时针、逆时针各转 8 圈。", sec: 30 },
+        { pose: "calm", name: "眼眶远眺松弛", tip: "视线离开屏幕看远处 5 秒，再闭眼轻按眉骨与太阳穴。", sec: 30 },
       ],
     },
     stretch: {
       id: "stretch",
-      title: "红灯绿灯：偷摸伸懒腰",
+      title: "偷摸伸懒腰",
+      workerTitle: "潜伏伸展特工",
       duration: 35,
-      keyHint: "绿灯举手晃动 / 按住空格；红灯立刻定格！",
+      keyHint: "绿灯举手 / 按住空格；红灯立刻定格！",
       oppMeterLabel: "老板怀疑值",
       playerMeterLabel: "摸鱼爽度条",
       reveal: {
@@ -90,16 +95,17 @@
         category: "第 6 类 · 日常微动与趣玩",
       },
       genkiMoves: [
-        { emoji: "🙌", name: "双手托天轻伸", tip: "坐姿十指交扣慢慢向上推，下巴微收，保持自然呼吸。", sec: 30 },
-        { emoji: "🦋", name: "坐姿肩胛后收", tip: "手肘微屈贴近身体，轻轻把两侧肩胛骨往脊柱方向靠拢。", sec: 30 },
-        { emoji: "🪑", name: "椅子轻猫牛式", tip: "双手扶膝盖，吸气微挺胸抬头，呼气轻轻含胸低头。", sec: 30 },
+        { pose: "stretch", name: "双手托天轻伸", tip: "坐姿十指交扣慢慢向上推，下巴微收，保持自然呼吸。", sec: 30 },
+        { pose: "cheer", name: "坐姿肩胛后收", tip: "手肘微屈贴近身体，轻轻把两侧肩胛骨往脊柱方向靠拢。", sec: 30 },
+        { pose: "idle", name: "椅子轻猫牛式", tip: "双手扶膝盖，吸气微挺胸抬头，呼气轻轻含胸低头。", sec: 30 },
       ],
     },
     calm: {
       id: "calm",
-      title: "对线降压：谁先破防谁输",
+      title: "对线降压",
+      workerTitle: "职场稳心禅师",
       duration: 36,
-      keyHint: "保持头部稳定放松；呼气时可按住空格加稳",
+      keyHint: "保持头部稳定放松；呼气时可按住空格",
       oppMeterLabel: "对手破防度",
       playerMeterLabel: "我的冷静值",
       reveal: {
@@ -108,16 +114,16 @@
         category: "第 1 类 · 呼吸与静心",
       },
       genkiMoves: [
-        { emoji: "🌬️", name: "4-2-4 慢呼吸", tip: "鼻子轻吸 4 秒，停留 2 秒，嘴唇微张慢慢呼出 4 秒。", sec: 30 },
-        { emoji: "😮‍💨", name: "下颌与眉头松解", tip: "舌尖轻抵上颚，上下牙微微分开，让紧咬的腮帮子彻底松掉。", sec: 30 },
-        { emoji: "🧘", name: "闭眼身体扫描", tip: "从头顶到双肩再到双手，跟着呼气默念“先放下”。", sec: 30 },
+        { pose: "calm", name: "4-2-4 慢呼吸", tip: "鼻子轻吸 4 秒，停留 2 秒，嘴唇微张慢慢呼出 4 秒。", sec: 30 },
+        { pose: "calm", name: "下颌与眉头松解", tip: "舌尖轻抵上颚，上下牙微微分开，让紧咬的腮帮子彻底松掉。", sec: 30 },
+        { pose: "idle", name: "闭眼身体扫描", tip: "从头顶到双肩再到双手，跟着呼气默念“先放下”。", sec: 30 },
       ],
     },
   };
 
   // ----- State -----
   const state = {
-    view: "lobby",
+    view: "viewLobby",
     gameId: null,
     opponent: OPPONENTS[0],
     customFaceUrl: null,
@@ -152,28 +158,25 @@
     particles: [],
     floatingTexts: [],
     zoneGlow: { left: 0, right: 0, top: 0 },
-    cooldowns: { left: 0, right: 0, blame: 0, taunt: 0, spawn: 0, phase: 0, caught: 0, calmTick: 0 },
-    // Blame game objects
+    cooldowns: { left: 0, right: 0, blame: 0, taunt: 0, spawn: 0, caught: 0, calmTick: 0 },
     pots: [],
-    // Stretch game state
-    light: "green", // green | warn | red
+    light: "green",
     lightTimer: 0,
-    // Calm game state
-    breathPhase: "in", // in | hold | out
+    bossPatrolX: 320,
+    bossPatrolDir: 1,
+    breathPhase: "in",
     breathClock: 0,
     quoteIdx: 0,
     quoteTimer: 0,
-    // Genki cooldown
     genkiStep: 0,
     genkiSecLeft: 30,
     genkiPaused: false,
     genkiTimerId: null,
-    // Animation
+    genkiAnimId: null,
+    celebrateAnimId: null,
     rafId: null,
     lastFrameTs: 0,
-    // Match timeout
     matchTimerId: null,
-    // Latest share text
     shareText: "",
   };
 
@@ -181,11 +184,36 @@
   const stageCanvas = $("stageCanvas");
   const ctx = stageCanvas.getContext("2d");
 
-  // ----- Helpers -----
+  // Low-res offscreen pixel canvas helper for crisp pixel-art arenas
+  const PX_W = 320;
+  const PX_H = 240;
+
+  // ----- Transition & Views -----
+  function wipeTo(fn) {
+    const wipe = $("pixelWipe");
+    wipe.classList.add("active");
+    setTimeout(() => {
+      fn();
+      setTimeout(() => wipe.classList.remove("active"), 140);
+    }, 220);
+  }
+
   function showView(viewId) {
     document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
     $(viewId).classList.add("active");
     state.view = viewId;
+
+    if (viewId === "viewLobby") {
+      window.OfficeLobby.start();
+    } else {
+      window.OfficeLobby.stop();
+    }
+    if (viewId !== "viewResult") {
+      cancelAnimationFrame(state.celebrateAnimId);
+    }
+    if (viewId !== "viewGenki") {
+      cancelAnimationFrame(state.genkiAnimId);
+    }
   }
 
   function showToast(msg, ms = 2400) {
@@ -200,14 +228,14 @@
     const dot = $("cameraDot");
     const txt = $("cameraStatusText");
     if (camera.active) {
-      dot.className = "status-dot on";
-      txt.textContent = "摄像头已开启（本地）";
+      dot.className = "cam-dot on";
+      txt.textContent = "摄像头已开";
     } else if (camera.error) {
-      dot.className = "status-dot err";
-      txt.textContent = "未连接摄像头";
+      dot.className = "cam-dot err";
+      txt.textContent = "重试摄像头";
     } else {
-      dot.className = "status-dot";
-      txt.textContent = "未开启摄像头";
+      dot.className = "cam-dot";
+      txt.textContent = "开启摄像头";
     }
   }
 
@@ -217,7 +245,7 @@
     div.className = "feed-item";
     div.textContent = msg;
     feed.prepend(div);
-    while (feed.children.length > 4) feed.lastChild.remove();
+    while (feed.children.length > 3) feed.lastChild.remove();
   }
 
   function setBanner(text, tone = "") {
@@ -226,19 +254,19 @@
     b.className = "stage-banner" + (tone ? " " + tone : "");
   }
 
-  function spawnFloat(text, x, y, color = "#fff", size = 24) {
-    state.floatingTexts.push({ text, x, y, vy: -1.4, life: 1.0, color, size });
+  function spawnFloat(text, x, y, color = PAL.sun, size = 24) {
+    state.floatingTexts.push({ text, x, y, vy: -1.5, life: 1.0, color, size });
   }
 
-  function spawnSparks(x, y, color = "#ffb84d", count = 12) {
+  function spawnSparks(x, y, color = PAL.sun, count = 10) {
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2;
-      const spd = 2 + Math.random() * 5.5;
+      const spd = 2.2 + Math.random() * 5.2;
       state.particles.push({
         x, y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
-        r: 2.5 + Math.random() * 4,
+        s: Math.random() > 0.5 ? 6 : 8, // chunky square pixel particles
         color,
         life: 1.0,
       });
@@ -267,7 +295,56 @@
       emojiEl.classList.remove("hidden");
       emojiEl.textContent = state.gameId === "punch" ? state.selectedMask.emoji : state.opponent.emoji;
     }
-    $("oppName").textContent = state.gameId === "punch" ? (state.customFaceUrl ? "自定义老板" : state.selectedMask.label) : state.opponent.name;
+    $("oppName").textContent = state.gameId === "punch"
+      ? (state.customFaceUrl ? "戴自定义老板脸的对手" : `${state.opponent.name} · 戴面具`)
+      : state.opponent.name;
+  }
+
+  // ----- Helper: Draw retro CRT monitor PiP showing clean user webcam -----
+  function drawPixelWebcamPiP(x, y, pw, ph, m, label = "我（体感）") {
+    ctx.save();
+    // Outer chunky wooden/dark frame
+    PA.box(ctx, x - 4, y - 4, pw + 8, ph + 8, PAL.creamDark, PAL.ink);
+    ctx.beginPath();
+    ctx.rect(x, y, pw, ph);
+    ctx.closePath();
+    ctx.save();
+    ctx.clip();
+    if (camera.active && camera.video.readyState >= 2) {
+      ctx.save();
+      ctx.translate(x + pw, y);
+      ctx.scale(-1, 1);
+      ctx.drawImage(camera.video, 0, 0, pw, ph);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = PAL.ink;
+      ctx.fillRect(x, y, pw, ph);
+      ctx.fillStyle = PAL.cream;
+      ctx.font = "700 12px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("键鼠体验模式", x + pw / 2, y + ph / 2 + 4);
+    }
+    // Live L/R motion bars inside PiP for punch/blame
+    if (state.gameId === "punch" || state.gameId === "blame") {
+      ctx.fillStyle = `rgba(239,113,94,${Math.min(0.6, m.left * 0.6)})`;
+      ctx.fillRect(x, y, pw * 0.28, ph);
+      ctx.fillStyle = `rgba(255,212,90,${Math.min(0.6, m.right * 0.6)})`;
+      ctx.fillRect(x + pw * 0.72, y, pw * 0.28, ph);
+    }
+    ctx.restore();
+
+    // Inner pixel border
+    ctx.strokeStyle = PAL.ink;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x, y, pw, ph);
+
+    // Label tag
+    PA.box(ctx, x + 6, y + 6, 68, 18, PAL.ink, PAL.ink);
+    ctx.fillStyle = PAL.sun;
+    ctx.font = "800 10px -apple-system, PingFang SC, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(label, x + 40, y + 18);
+    ctx.restore();
   }
 
   // ----- Matchmaking -----
@@ -275,49 +352,51 @@
     window.sfx.unlock();
     state.gameId = gameId;
     const cfg = GAMES[gameId];
-    showView("viewMatch");
+    wipeTo(() => {
+      showView("viewMatch");
+      $("matchSpinner").className = "px-spinner";
+      $("matchSpinner").textContent = "";
+      $("matchTitle").textContent = `正在匹配「${cfg.title}」对手…`;
+      $("matchSub").textContent = "寻找同样不想干活的打工人";
+      $("matchOppAvatar").textContent = "?";
+      $("matchOppName").textContent = "匹配中…";
+      $("matchOppTag").textContent = "";
+      $("maskPicker").classList.add("hidden");
+      $("cameraGate").classList.add("hidden");
 
-    $("matchSpinner").className = "match-spinner";
-    $("matchTitle").textContent = `正在匹配「${cfg.title}」对手…`;
-    $("matchSub").textContent = "寻找同样不想上班的打工人";
-    $("matchOppAvatar").textContent = "❓";
-    $("matchOppName").textContent = "匹配中…";
-    $("matchOppTag").textContent = "";
-    $("maskPicker").classList.add("hidden");
-    $("cameraGate").classList.add("hidden");
+      clearTimeout(state.matchTimerId);
+      const chosen = OPPONENTS[Math.floor(Math.random() * OPPONENTS.length)];
+      state.opponent = chosen;
 
-    // Pick random opponent
-    clearTimeout(state.matchTimerId);
-    const chosen = OPPONENTS[Math.floor(Math.random() * OPPONENTS.length)];
-    state.opponent = chosen;
+      let ticks = 0;
+      const shuffle = setInterval(() => {
+        const r = OPPONENTS[ticks % OPPONENTS.length];
+        $("matchOppAvatar").textContent = r.emoji;
+        $("matchOppName").textContent = r.name;
+        ticks++;
+      }, 105);
 
-    let ticks = 0;
-    const shuffle = setInterval(() => {
-      const r = OPPONENTS[ticks % OPPONENTS.length];
-      $("matchOppAvatar").textContent = r.emoji;
-      $("matchOppName").textContent = r.name;
-      ticks++;
-    }, 110);
+      state.matchTimerId = setTimeout(() => {
+        clearInterval(shuffle);
+        $("matchSpinner").className = "px-spinner done";
+        $("matchSpinner").textContent = "✓";
+        $("matchTitle").textContent = "匹配成功！准备开整";
+        $("matchSub").textContent = "已模拟打工人对手，随时开局";
+        $("matchOppAvatar").textContent = chosen.emoji;
+        $("matchOppName").textContent = chosen.name;
+        $("matchOppTag").textContent = chosen.tag;
 
-    state.matchTimerId = setTimeout(() => {
-      clearInterval(shuffle);
-      $("matchSpinner").className = "match-spinner done";
-      $("matchTitle").textContent = "匹配成功！准备开整";
-      $("matchSub").textContent = "已模拟真实打工人对手，随时开局";
-      $("matchOppAvatar").textContent = chosen.emoji;
-      $("matchOppName").textContent = chosen.name;
-      $("matchOppTag").textContent = chosen.tag;
-
-      if (gameId === "punch") {
-        renderMaskOptions();
-        $("maskPicker").classList.remove("hidden");
-      }
-      $("cameraGate").classList.remove("hidden");
-      $("gateHint").textContent = camera.active
-        ? "摄像头已就绪！点击直接进入体感对局"
-        : "建议开启摄像头以获得完整体感体验（画面仅本地处理）";
-      $("btnEnableAndStart").textContent = camera.active ? "直接开始体感对局 →" : "📷 开启摄像头并开始";
-    }, 850);
+        if (gameId === "punch") {
+          renderMaskOptions();
+          $("maskPicker").classList.remove("hidden");
+        }
+        $("cameraGate").classList.remove("hidden");
+        $("gateHint").textContent = camera.active
+          ? "摄像头已就绪！点击直接开玩"
+          : "建议开启摄像头体验体感操作（画面仅本地处理）";
+        $("btnEnableAndStart").textContent = camera.active ? "直接开始体感对局 →" : "开启摄像头开玩";
+      }, 780);
+    });
   }
 
   function renderMaskOptions() {
@@ -343,7 +422,7 @@
   async function startGame(useCamera) {
     window.sfx.unlock();
     if (useCamera && !camera.active) {
-      $("btnEnableAndStart").textContent = "正在请求摄像头权限…";
+      $("btnEnableAndStart").textContent = "请求摄像头权限中…";
       const ok = await camera.start();
       updateCameraBadge();
       if (!ok) {
@@ -371,37 +450,40 @@
     state.floatingTexts = [];
     state.pots = [];
     state.zoneGlow = { left: 0, right: 0, top: 0 };
-    state.cooldowns = { left: 0, right: 0, blame: 0, taunt: 0, spawn: 0.6, phase: 0, caught: 0, calmTick: 0 };
+    state.cooldowns = { left: 0, right: 0, blame: 0, taunt: 0, spawn: 0.6, caught: 0, calmTick: 0 };
     state.light = "green";
     state.lightTimer = 3.2;
+    state.bossPatrolX = 480;
+    state.bossPatrolDir = -1;
     state.breathPhase = "in";
     state.breathClock = 0;
     state.quoteIdx = 0;
     state.quoteTimer = 5.5;
 
+    $("arenaShell").setAttribute("data-theme", cfg.id);
     $("hudGameTitle").textContent = cfg.title;
     $("hudTimer").textContent = cfg.duration;
     $("hudScore").textContent = "0";
     $("oppMeterLabel").textContent = cfg.oppMeterLabel;
     $("playerMeterLabel").textContent = cfg.playerMeterLabel;
     $("keyHint").textContent = cfg.keyHint;
-    $("modePill").textContent = camera.active ? "📷 摄像头体感识别中" : "⌨ 键鼠体验模式";
+    $("modePill").textContent = camera.active ? "摄像头体感中" : "键鼠模式";
     $("liveFeed").innerHTML = "";
     renderOpponentFace();
     buildTouchControls(cfg.id);
 
     if (cfg.id === "punch") {
-      setBanner("对着左右两侧快速出拳！", "amber");
+      setBanner("对着对面戴老板面具的对手狂出拳！", "amber");
       $("oppBubble").textContent = "“我就站这儿，看你能坚持几秒！”";
     } else if (cfg.id === "blame") {
       setBanner("锅飞来了！偏头或挥手顶回去", "amber");
       $("oppBubble").textContent = "“这个需求很简单，明天给我？”";
     } else if (cfg.id === "stretch") {
-      setBanner("🟢 绿灯：快举手伸懒腰！", "green");
-      $("oppBubble").textContent = "（老板正低头看手机…）";
+      setBanner("绿灯：趁老板背身快举手伸懒腰！", "green");
+      $("oppBubble").textContent = "（老板正背过身泡咖啡…）";
       window.sfx.greenLight();
     } else if (cfg.id === "calm") {
-      setBanner("吸气 4 秒… 稳住别破防", "green");
+      setBanner("慢吸气 4 秒… 稳住别破防", "green");
       $("oppBubble").textContent = CALM_QUOTES[0];
     }
 
@@ -416,37 +498,37 @@
     box.innerHTML = "";
     if (gameId === "punch") {
       box.innerHTML = `
-        <button class="touch-btn" id="tcLeft">👊 左直拳 (A)</button>
-        <button class="touch-btn" id="tcRight">🤜 右摆拳 (D)</button>`;
+        <button class="touch-btn" id="tcLeft">左直拳 (A)</button>
+        <button class="touch-btn" id="tcRight">右摆拳 (D)</button>`;
       $("tcLeft").onclick = () => triggerPunch("left");
       $("tcRight").onclick = () => triggerPunch("right");
     } else if (gameId === "blame") {
       box.innerHTML = `
-        <button class="touch-btn" id="tcBLeft">⬅️ 顶左边 (←)</button>
-        <button class="touch-btn" id="tcBRight">➡️ 顶右边 (→)</button>
-        <button class="touch-btn span-2" id="tcBTop">⬆️ 顶头顶 (↑)</button>`;
+        <button class="touch-btn" id="tcBLeft">← 顶左边</button>
+        <button class="touch-btn" id="tcBRight">顶右边 →</button>
+        <button class="touch-btn span-2" id="tcBTop">↑ 顶头顶</button>`;
       $("tcBLeft").onclick = () => triggerBlameSwing("left");
       $("tcBRight").onclick = () => triggerBlameSwing("right");
       $("tcBTop").onclick = () => triggerBlameSwing("top");
     } else if (gameId === "stretch") {
-      box.innerHTML = `<button class="touch-btn span-2" id="tcHold">🙆 按住偷摸伸懒腰（松开定格）</button>`;
+      box.innerHTML = `<button class="touch-btn span-2" id="tcHold">按住偷伸懒腰（松开定格）</button>`;
       const b = $("tcHold");
-      const down = (e) => { e.preventDefault(); state.spaceHeld = true; };
-      const up = () => { state.spaceHeld = false; };
-      b.onpointerdown = down; b.onpointerup = up; b.onpointerleave = up;
+      b.onpointerdown = (e) => { e.preventDefault(); state.spaceHeld = true; };
+      b.onpointerup = () => { state.spaceHeld = false; };
+      b.onpointerleave = () => { state.spaceHeld = false; };
     } else if (gameId === "calm") {
-      box.innerHTML = `<button class="touch-btn span-2" id="tcCalm">😮‍💨 按住跟随呼吸节奏稳心态</button>`;
+      box.innerHTML = `<button class="touch-btn span-2" id="tcCalm">按住跟随呼吸稳心态</button>`;
       const b = $("tcCalm");
-      const down = (e) => { e.preventDefault(); state.spaceHeld = true; };
-      const up = () => { state.spaceHeld = false; };
-      b.onpointerdown = down; b.onpointerup = up; b.onpointerleave = up;
+      b.onpointerdown = (e) => { e.preventDefault(); state.spaceHeld = true; };
+      b.onpointerup = () => { state.spaceHeld = false; };
+      b.onpointerleave = () => { state.spaceHeld = false; };
     }
   }
 
   function stopGame(toLobby = false) {
     state.running = false;
     cancelAnimationFrame(state.rafId);
-    if (toLobby) showView("viewLobby");
+    if (toLobby) wipeTo(() => showView("viewLobby"));
   }
 
   // ----- Game Actions -----
@@ -461,16 +543,16 @@
     const dmg = 10 + Math.min(18, state.combo * 2);
     state.score += dmg;
     state.oppHp = Math.max(0, state.oppHp - 3.5);
-    // Smack the opponent wearing the boss mask + animate first-person flying fist
     state.bossHead.hitTimer = 0.28;
     state.bossHead.hitDir = side === "left" ? 1 : -1;
     if (side === "left") state.bossHead.punchAnimLeft = 0.22;
     else state.bossHead.punchAnimRight = 0.22;
+
     if (state.oppHp <= 0) {
       state.oppHp = 100;
       state.bossHead.dizzyTimer = 2.0;
-      spawnFloat("K.O.! 满血复活!", 320, 180, "#ffb84d", 34);
-      addFeed("🔥 把老板打晕一次，奖励 +50！");
+      spawnFloat("K.O.! +50", 320, 140, PAL.sun, 34);
+      addFeed("把老板打晕一次！奖励 +50");
       state.score += 50;
       window.sfx.combo();
     } else if (state.combo >= 3 && state.combo % 3 === 0) {
@@ -482,14 +564,14 @@
     const hitX = state.bossHead.x + (side === "left" ? -42 : 42);
     const hitY = state.bossHead.y + (Math.random() * 28 - 14);
     state.zoneGlow[side] = 1.0;
-    spawnSparks(hitX, hitY, side === "left" ? "#ff6b6b" : "#ffb84d", 14);
-    spawnFloat(state.combo >= 3 ? `连击 x${state.combo} +${dmg}` : `暴击 +${dmg}`, hitX, hitY - 12, "#fff", state.combo >= 3 ? 28 : 22);
+    spawnSparks(hitX, hitY, side === "left" ? PAL.coral : PAL.sun, 12);
+    spawnFloat(state.combo >= 3 ? `COMBO x${state.combo}` : `+${dmg}`, hitX, hitY - 12, PAL.cream, state.combo >= 3 ? 28 : 22);
     shakeOpponent();
     $("hudScore").textContent = Math.round(state.score);
-    addFeed(`${side === "left" ? "左直拳" : "右摆拳"}命中！+${dmg}`);
+    addFeed(`${side === "left" ? "左直拳" : "右摆拳"}命中 +${dmg}`);
 
     if (state.cooldowns.taunt <= 0) {
-      const lines = ["哎哟喂！轻点轻点！", "扣你绩效啊！", "这拳带风啊…", "别打脸，下午要开会！", "有本事明天别迟到！"];
+      const lines = ["哎哟喂！轻点！", "扣你绩效啊！", "这拳带风啊…", "别打脸，下午要开会！", "明天别迟到！"];
       $("oppBubble").textContent = `“${lines[Math.floor(Math.random() * lines.length)]}”`;
       state.cooldowns.taunt = 2.6;
     }
@@ -501,25 +583,23 @@
     let deflected = false;
     for (let i = state.pots.length - 1; i >= 0; i--) {
       const p = state.pots[i];
-      if (!p.hit && (p.zone === zone || Math.abs(p.x - 320) < 160 && zone === "top")) {
+      if (!p.hit && (p.zone === zone || (Math.abs(p.x - 320) < 160 && zone === "top"))) {
         p.hit = true;
-        p.vx = (p.zone === "left" ? -10 : p.zone === "right" ? 10 : (Math.random() > 0.5 ? 8 : -8));
+        p.vx = p.zone === "left" ? -11 : p.zone === "right" ? 11 : (Math.random() > 0.5 ? 8 : -8);
         p.vy = -8;
         state.deflects++;
         state.score += 25;
         state.oppHp = Math.max(0, state.oppHp - 6);
-        spawnSparks(p.x, p.y, "#38e2b2", 12);
-        spawnFloat("甩飞 +25", p.x, p.y - 20, "#38e2b2", 24);
-        addFeed(`成功顶飞「${p.label}」`);
+        spawnSparks(p.x, p.y, PAL.plantLight, 10);
+        spawnFloat("弹飞 +25", p.x, p.y - 22, PAL.sun, 24);
+        addFeed(`顶飞「${p.label}」+25`);
         shakeOpponent();
         window.sfx.deflect();
         deflected = true;
         break;
       }
     }
-    if (!deflected) {
-      window.sfx.punch();
-    }
+    if (!deflected) window.sfx.punch();
     $("hudScore").textContent = Math.round(state.score);
   }
 
@@ -540,21 +620,13 @@
     state.zoneGlow.top = Math.max(0, state.zoneGlow.top - dt * 3.2);
 
     const m = camera.sample();
-    const w = stageCanvas.width;
-    const h = stageCanvas.height;
+    ctx.imageSmoothingEnabled = false;
 
-    // 1. Background: for Punch game use first-person opponent arena + small user PiP
-    if (state.gameId !== "punch") {
-      camera.drawVideo(ctx, w, h);
-    }
+    if (state.gameId === "punch") updatePunch(dt, m, stageCanvas.width, stageCanvas.height);
+    else if (state.gameId === "blame") updateBlame(dt, m, stageCanvas.width, stageCanvas.height);
+    else if (state.gameId === "stretch") updateStretch(dt, m, stageCanvas.width, stageCanvas.height);
+    else if (state.gameId === "calm") updateCalm(dt, m, stageCanvas.width, stageCanvas.height);
 
-    // 2. Game-specific update + overlay
-    if (state.gameId === "punch") updatePunch(dt, m, w, h);
-    else if (state.gameId === "blame") updateBlame(dt, m, w, h);
-    else if (state.gameId === "stretch") updateStretch(dt, m, w, h);
-    else if (state.gameId === "calm") updateCalm(dt, m, w, h);
-
-    // 3. Shared FX
     drawFX(dt);
 
     if (state.timeLeft <= 0) {
@@ -564,14 +636,14 @@
     state.rafId = requestAnimationFrame(loop);
   }
 
+  // ===== GAME 1: 暴揍老板 PK (Office Boxing Ring, First-Person) =====
   function updatePunch(dt, m, w, h) {
-    const trigger = 0.28;
     if (camera.active) {
-      if (m.left > trigger && state.cooldowns.left <= 0) {
+      if (m.left > 0.28 && state.cooldowns.left <= 0) {
         triggerPunch("left");
         state.cooldowns.left = 0.34;
       }
-      if (m.right > trigger && state.cooldowns.right <= 0) {
+      if (m.right > 0.28 && state.cooldowns.right <= 0) {
         triggerPunch("right");
         state.cooldowns.right = 0.34;
       }
@@ -583,123 +655,83 @@
     bh.punchAnimLeft = Math.max(0, bh.punchAnimLeft - dt);
     bh.punchAnimRight = Math.max(0, bh.punchAnimRight - dt);
     bh.x = w / 2;
-    bh.y = 188;
+    bh.y = 192;
 
-    // 1. First-person stylized arena backdrop (office-meets-boxing-ring)
-    const bgGrad = ctx.createRadialGradient(w / 2, 175, 40, w / 2, 240, 420);
-    bgGrad.addColorStop(0, "#2b3248");
-    bgGrad.addColorStop(0.55, "#191e2c");
-    bgGrad.addColorStop(1, "#0d1018");
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Spotlight cone
-    ctx.save();
-    const spot = ctx.createLinearGradient(w / 2, 0, w / 2, h);
-    spot.addColorStop(0, "rgba(255, 184, 77, 0.16)");
-    spot.addColorStop(1, "rgba(255, 184, 77, 0)");
-    ctx.fillStyle = spot;
-    ctx.beginPath();
-    ctx.moveTo(w / 2 - 90, 0);
-    ctx.lineTo(w / 2 + 90, 0);
-    ctx.lineTo(w / 2 + 250, h);
-    ctx.lineTo(w / 2 - 250, h);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    // Subtle boxing ropes behind opponent
-    ctx.save();
-    [195, 250, 305].forEach((ry) => {
-      ctx.strokeStyle = ry === 250 ? "rgba(255, 107, 107, 0.25)" : "rgba(255, 255, 255, 0.12)";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(0, ry);
-      ctx.lineTo(w, ry);
-      ctx.stroke();
+    // Cozy office boxing ring backdrop
+    PA.rect(ctx, 0, 0, w, 178, PAL.wall);
+    // Sunny windows behind the ring
+    [40, 250, 460].forEach((wx) => {
+      PA.box(ctx, wx, 24, 130, 112, PAL.sky, PAL.woodDark);
+      PA.rect(ctx, wx + 4, 28, 122, 30, PAL.skyLight);
+      const cx = wx + ((state.elapsed * 16 + wx) % 100);
+      PA.rect(ctx, cx, 42, 34, 10, PAL.cream);
+      PA.rect(ctx, wx + 64, 28, 4, 104, PAL.wood);
     });
-    ctx.restore();
+    // Floorboards
+    PA.rect(ctx, 0, 178, w, h - 178, PAL.floorA);
+    for (let y = 178; y < h; y += 26) {
+      PA.rect(ctx, 0, y, w, 2, PAL.floorLine);
+    }
+    // Red ring mat
+    PA.box(ctx, 48, 280, w - 96, 170, "#E7A396", PAL.ink);
+    PA.rect(ctx, 64, 294, w - 128, 142, "#EEB5AA");
 
-    // 2. Simulated opponent across from you wearing your boss's mask
+    // Ring posts & chunky pixel ropes
+    PA.box(ctx, 36, 152, 20, 210, PAL.woodDark, PAL.ink);
+    PA.box(ctx, w - 56, 152, 20, 210, PAL.woodDark, PAL.ink);
+    [192, 232, 272].forEach((ry, idx) => {
+      PA.rect(ctx, 56, ry, w - 112, 8, PAL.ink);
+      PA.rect(ctx, 56, ry + 2, w - 112, 4, idx === 1 ? PAL.cream : PAL.coral);
+    });
+
+    // Potted pixel plants on corners
+    PA.drawPlant(ctx, 28, 355, Math.floor(state.elapsed * 3), 0);
+    PA.drawPlant(ctx, w - 28, 355, Math.floor(state.elapsed * 3) + 1, 1);
+
+    // Opponent wearing boss mask
     const hitNorm = bh.hitTimer / 0.28;
-    const idleBobY = Math.sin(state.elapsed * 3.4) * 5;
-    const idleSwayX = Math.sin(state.elapsed * 1.9) * 14;
-    const shakeX = hitNorm > 0 ? Math.sin(hitNorm * Math.PI * 5) * 26 * bh.hitDir : 0;
+    const swayX = Math.sin(state.elapsed * 2.0) * 16;
+    const bobY = Math.sin(state.elapsed * 3.8) * 5;
+    const shakeX = hitNorm > 0 ? Math.sin(hitNorm * Math.PI * 5) * 28 * bh.hitDir : 0;
     const shakeY = hitNorm > 0 ? -Math.sin(hitNorm * Math.PI) * 14 : 0;
     const angle = hitNorm > 0
       ? Math.sin(hitNorm * Math.PI * 3) * 0.28 * bh.hitDir
-      : bh.dizzyTimer > 0
-      ? Math.sin(state.elapsed * 12) * 0.12
-      : Math.sin(state.elapsed * 1.9) * 0.03;
-    const oppCenterX = bh.x + idleSwayX + shakeX;
-    const oppCenterY = bh.y + idleBobY + shakeY;
+      : bh.dizzyTimer > 0 ? Math.sin(state.elapsed * 12) * 0.12 : 0;
+    const ox = bh.x + swayX + shakeX;
+    const oy = bh.y + bobY + shakeY;
     const r = bh.size / 2;
 
-    // Opponent torso (suit + shirt + tie)
+    // Screen shake on big impact
     ctx.save();
-    ctx.translate(oppCenterX, oppCenterY + r + 14);
-    ctx.rotate(angle * 0.4);
-    // Shoulders / jacket
-    ctx.fillStyle = "#1f2433";
-    ctx.strokeStyle = "rgba(255,255,255,0.16)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.roundRect(-118, 0, 236, 175, [72, 72, 20, 20]);
-    ctx.fill();
-    ctx.stroke();
-    // White shirt V
-    ctx.fillStyle = "#e8edf7";
-    ctx.beginPath();
-    ctx.moveTo(-34, 0);
-    ctx.lineTo(34, 0);
-    ctx.lineTo(0, 74);
-    ctx.closePath();
-    ctx.fill();
-    // Red tie
-    ctx.fillStyle = "#ff5c6c";
-    ctx.beginPath();
-    ctx.moveTo(-10, 4);
-    ctx.lineTo(10, 4);
-    ctx.lineTo(16, 86);
-    ctx.lineTo(0, 108);
-    ctx.lineTo(-16, 86);
-    ctx.closePath();
-    ctx.fill();
-    // Name badge on chest
-    ctx.fillStyle = "rgba(255,184,77,0.9)";
-    ctx.beginPath();
-    ctx.roundRect(38, 44, 62, 22, 6);
-    ctx.fill();
-    ctx.fillStyle = "#151821";
-    ctx.font = "800 10px -apple-system, PingFang SC, sans-serif";
+    if (hitNorm > 0.4) {
+      ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8);
+    }
+
+    // Suit torso
+    ctx.save();
+    ctx.translate(ox, oy + r + 10);
+    ctx.rotate(angle * 0.35);
+    PA.box(ctx, -112, 0, 224, 168, PAL.suit, PAL.ink);
+    PA.rect(ctx, -34, 4, 68, 72, PAL.shirtWhite);
+    PA.rect(ctx, -10, 6, 20, 88, PAL.coral);
+    PA.box(ctx, 42, 42, 56, 24, PAL.sun, PAL.ink);
+    ctx.fillStyle = PAL.ink;
+    ctx.font = "900 11px -apple-system, PingFang SC, sans-serif";
     ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("对手·戴面具", 69, 55);
+    ctx.fillText("戴面具对手", 70, 58);
     ctx.restore();
 
-    // Opponent's head wearing the boss mask
+    // Boss Mask Head
     ctx.save();
-    ctx.translate(oppCenterX, oppCenterY);
+    ctx.translate(ox, oy);
     ctx.rotate(angle);
-    ctx.scale(hitNorm > 0 ? 1 + hitNorm * 0.14 : 1, hitNorm > 0 ? 1 - hitNorm * 0.06 : 1);
+    // Elastic strap
+    PA.rect(ctx, -r - 12, -4, (r + 12) * 2, 10, PAL.ink);
+    PA.rect(ctx, -r - 10, -2, (r + 10) * 2, 6, PAL.cream);
 
-    // Elastic strap hint behind head
-    ctx.strokeStyle = "#f4f6fb";
-    ctx.lineWidth = 6;
+    // Mask frame (chunky pixel circle/square badge)
     ctx.beginPath();
-    ctx.moveTo(-r - 6, 4);
-    ctx.lineTo(r + 6, 4);
-    ctx.stroke();
-
-    // Glow halo
-    ctx.beginPath();
-    ctx.arc(0, 0, r + 8, 0, Math.PI * 2);
-    ctx.fillStyle = hitNorm > 0 ? "rgba(255, 71, 87, 0.58)" : "rgba(255, 184, 77, 0.25)";
-    ctx.fill();
-
-    // Circular mask face
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.roundRect(-r, -r, r * 2, r * 2, 24);
     ctx.closePath();
     ctx.save();
     ctx.clip();
@@ -710,159 +742,132 @@
       const dh = img.naturalHeight * ratio;
       ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
     } else {
-      ctx.fillStyle = "#2b3042";
+      ctx.fillStyle = PAL.cream;
       ctx.fillRect(-r, -r, r * 2, r * 2);
       ctx.font = `${Math.round(bh.size * 0.68)}px -apple-system, Apple Color Emoji, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(state.selectedMask.emoji, 0, 6);
+      ctx.fillText(state.selectedMask.emoji, 0, 8);
     }
     if (hitNorm > 0) {
-      ctx.fillStyle = `rgba(255, 71, 87, ${hitNorm * 0.48})`;
+      ctx.fillStyle = `rgba(239, 113, 94, ${hitNorm * 0.55})`;
       ctx.fillRect(-r, -r, r * 2, r * 2);
     }
     ctx.restore();
 
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = hitNorm > 0 ? "#ff4757" : "#ffb84d";
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = PAL.ink;
     ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.roundRect(-r, -r, r * 2, r * 2, 24);
     ctx.stroke();
 
-    // Mask label pill
-    const maskTag = state.customFaceUrl ? `${state.opponent.name}（戴着老板面具）` : `${state.opponent.name} · 戴「${state.selectedMask.label}」面具`;
-    ctx.font = "800 12px -apple-system, PingFang SC, sans-serif";
-    const tw = Math.max(110, ctx.measureText(maskTag).width + 20);
-    ctx.fillStyle = "rgba(15, 17, 23, 0.88)";
-    ctx.beginPath();
-    ctx.roundRect(-tw / 2, -r - 28, tw, 24, 999);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,184,77,0.7)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = "#fff";
+    // Label banner above head
+    const tag = state.customFaceUrl ? `${state.opponent.name}（老板照片）` : `戴「${state.selectedMask.label}」面具`;
+    ctx.font = "900 12px -apple-system, PingFang SC, sans-serif";
+    const tw = Math.max(120, ctx.measureText(tag).width + 20);
+    PA.box(ctx, -tw / 2, -r - 32, tw, 24, PAL.sun, PAL.ink);
+    ctx.fillStyle = PAL.ink;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(maskTag, 0, -r - 16);
+    ctx.fillText(tag, 0, -r - 20);
 
-    // Dizzy stars on K.O.
+    // Dizzy pixel stars on K.O.
     if (bh.dizzyTimer > 0) {
-      ctx.font = "28px -apple-system, Apple Color Emoji, sans-serif";
-      const starA = state.elapsed * 6;
-      ctx.fillText("💫", Math.cos(starA) * (r + 14), -r * 0.68 + Math.sin(starA) * 8);
-      ctx.fillText("⭐", Math.cos(starA + Math.PI) * (r + 14), -r * 0.68 + Math.sin(starA + Math.PI) * 8);
+      const a = state.elapsed * 7;
+      for (let i = 0; i < 3; i++) {
+        const sx = Math.cos(a + i * 2.1) * (r + 16);
+        const sy = -r * 0.6 + Math.sin(a + i * 2.1) * 10;
+        PA.box(ctx, sx - 6, sy - 6, 12, 12, PAL.sun, PAL.ink);
+      }
     }
     ctx.restore();
 
-    // 3. First-person punching fists swooping from YOUR side
-    const drawFist = (side, anim) => {
-      const p = anim / 0.22; // 1 -> 0
-      const baseX = side === "left" ? 130 : w - 130;
-      const baseY = h - 42;
-      const targetX = oppCenterX + (side === "left" ? -38 : 38);
-      const targetY = oppCenterY + 6;
+    // First-person chunky pixel red boxing gloves swooping from bottom corners
+    const drawPixelGlove = (side, anim) => {
+      const p = anim / 0.22;
+      const baseX = side === "left" ? 190 : w - 190;
+      const baseY = h - 48;
+      const targetX = ox + (side === "left" ? -38 : 38);
+      const targetY = oy + 8;
       const ease = p > 0 ? Math.sin(p * Math.PI) : 0;
-      const fx = baseX + (targetX - baseX) * ease;
-      const fy = baseY + (targetY - baseY) * ease + Math.sin(state.elapsed * 5 + (side === "left" ? 0 : 1.5)) * 6 * (1 - ease);
-      const fScale = 1 + ease * 0.35;
+      const gx = baseX + (targetX - baseX) * ease;
+      const gy = baseY + (targetY - baseY) * ease + Math.sin(state.elapsed * 5 + (side === "left" ? 0 : 1.5)) * 6 * (1 - ease);
+      const gs = 1 + ease * 0.35;
 
       ctx.save();
-      ctx.translate(fx, fy);
-      ctx.scale(side === "left" ? fScale : -fScale, fScale);
-      ctx.font = "84px -apple-system, Apple Color Emoji, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("🥊", 0, 0);
+      ctx.translate(gx, gy);
+      ctx.scale(side === "left" ? gs : -gs, gs);
+      // Cuff
+      PA.box(ctx, -26, 20, 52, 24, PAL.cream, PAL.ink);
+      PA.rect(ctx, -18, 26, 36, 8, PAL.creamDark);
+      // Main red glove body
+      PA.box(ctx, -34, -30, 68, 54, PAL.coral, PAL.ink);
+      PA.rect(ctx, -26, -22, 24, 14, PAL.coralLight);
+      PA.rect(ctx, 10, -22, 18, 38, PAL.coralDark);
+      // Thumb
+      PA.box(ctx, 24, -4, 20, 26, PAL.coral, PAL.ink);
       ctx.restore();
     };
-    drawFist("left", bh.punchAnimLeft);
-    drawFist("right", bh.punchAnimRight);
-
-    // 4. Small unmasked user webcam PiP in bottom-left corner
-    const pipW = 148;
-    const pipH = 110;
-    const pipX = 16;
-    const pipY = h - pipH - 16;
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(pipX, pipY, pipW, pipH, 14);
-    ctx.closePath();
-    ctx.save();
-    ctx.clip();
-    if (camera.active && camera.video.readyState >= 2) {
-      ctx.save();
-      ctx.translate(pipX + pipW, pipY);
-      ctx.scale(-1, 1);
-      ctx.drawImage(camera.video, 0, 0, pipW, pipH);
-      ctx.restore();
-    } else {
-      ctx.fillStyle = "#161b29";
-      ctx.fillRect(pipX, pipY, pipW, pipH);
-      ctx.fillStyle = "rgba(255,255,255,0.55)";
-      ctx.font = "600 11px -apple-system, PingFang SC, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("键鼠出拳中", pipX + pipW / 2, pipY + pipH / 2 + 4);
-    }
-    // Live L/R motion bars inside PiP
-    ctx.fillStyle = `rgba(255,107,107,${Math.min(0.6, m.left * 0.6)})`;
-    ctx.fillRect(pipX, pipY, pipW * 0.3, pipH);
-    ctx.fillStyle = `rgba(255,184,77,${Math.min(0.6, m.right * 0.6)})`;
-    ctx.fillRect(pipX + pipW * 0.7, pipY, pipW * 0.3, pipH);
+    drawPixelGlove("left", bh.punchAnimLeft);
+    drawPixelGlove("right", bh.punchAnimRight);
     ctx.restore();
 
-    ctx.strokeStyle = "rgba(56,226,178,0.8)";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.roundRect(pipX, pipY, pipW, pipH, 14);
-    ctx.stroke();
+    // Unmasked user webcam inside retro CRT frame
+    drawPixelWebcamPiP(18, h - 126, 144, 106, m, "我（体感）");
 
-    ctx.fillStyle = "rgba(15,17,23,0.82)";
-    ctx.beginPath();
-    ctx.roundRect(pipX + 8, pipY + 8, 52, 18, 999);
-    ctx.fill();
-    ctx.fillStyle = "#38e2b2";
-    ctx.font = "700 10px -apple-system, PingFang SC, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("我（体感）", pipX + 34, pipY + 20);
-    ctx.restore();
-
-    // HUD meters
     $("oppMeterFill").style.width = `${state.oppHp}%`;
     $("oppMeterVal").textContent = `${Math.round(state.oppHp)}%`;
-    const comboPct = Math.min(100, state.combo * 12);
-    $("playerMeterFill").style.width = `${comboPct}%`;
+    $("playerMeterFill").style.width = `${Math.min(100, state.combo * 12)}%`;
     $("playerMeterVal").textContent = `x${state.combo}`;
   }
 
+  // ===== GAME 2: 甩锅大作战 (Chaotic Pixel Office) =====
   function updateBlame(dt, m, w, h) {
+    // Warm chaotic pixel office background
+    PA.rect(ctx, 0, 0, w, 170, "#F9E7BE");
+    PA.rect(ctx, 0, 170, w, h - 170, PAL.floorA);
+    for (let y = 170; y < h; y += 28) PA.rect(ctx, 0, y, w, 2, PAL.floorLine);
+    // Giant paper stacks decorating left & right
+    PA.drawPaperStack(ctx, 26, 340, 14);
+    PA.drawPaperStack(ctx, w - 76, 330, 12);
+    // Centered desk + pixel worker avatar deflecting
+    PA.drawDesk(ctx, 210, 290, 220, 74);
+    const workerPose = (state.zoneGlow.left > 0.1 || state.zoneGlow.right > 0.1 || state.zoneGlow.top > 0.1) ? "deflect" : "idle";
+    PA.drawWorker(ctx, w / 2, 315, {
+      shirt: PAL.sun,
+      shirtLight: PAL.sunLight,
+      hair: PAL.hairBrown,
+      pose: workerPose,
+      frame: Math.floor(state.elapsed * 8),
+      facing: state.zoneGlow.left > state.zoneGlow.right ? -1 : 1,
+      scale: 2.3,
+      sweat: true,
+    });
+
     // Spawn flying pots
     if (state.cooldowns.spawn <= 0) {
       const zones = ["left", "right", "top"];
       const zone = zones[Math.floor(Math.random() * zones.length)];
       const label = BLAME_WORDS[Math.floor(Math.random() * BLAME_WORDS.length)];
-      const startX = zone === "left" ? 70 : zone === "right" ? w - 70 : w / 2;
-      const startY = zone === "top" ? -24 : 80 + Math.random() * 140;
-      const targetX = zone === "left" ? 150 : zone === "right" ? w - 150 : w / 2;
-      const targetY = zone === "top" ? 120 : 230;
+      const startX = zone === "left" ? 60 : zone === "right" ? w - 60 : w / 2;
+      const startY = zone === "top" ? -24 : 70 + Math.random() * 140;
+      const targetX = zone === "left" ? 165 : zone === "right" ? w - 165 : w / 2;
+      const targetY = zone === "top" ? 130 : 225;
       state.pots.push({
-        zone,
-        label,
-        x: startX,
-        y: startY,
+        zone, label, x: startX, y: startY,
         vx: (targetX - startX) * 0.45,
         vy: (targetY - startY) * 0.45 + (zone === "top" ? 95 : 22),
-        life: 3.8,
-        hit: false,
+        life: 3.8, hit: false,
       });
       state.cooldowns.spawn = Math.max(0.95, 1.85 - state.elapsed * 0.025);
     }
 
-    // Webcam triggers
+    // Webcam deflect triggers
     if (camera.active && state.cooldowns.blame <= 0) {
-      if (m.left > 0.28 || m.centroidX < -0.35 && m.overall > 0.16) {
+      if (m.left > 0.28 || (m.centroidX < -0.35 && m.overall > 0.16)) {
         triggerBlameSwing("left");
         state.cooldowns.blame = 0.28;
-      } else if (m.right > 0.28 || m.centroidX > 0.35 && m.overall > 0.16) {
+      } else if (m.right > 0.28 || (m.centroidX > 0.35 && m.overall > 0.16)) {
         triggerBlameSwing("right");
         state.cooldowns.blame = 0.28;
       } else if (m.top > 0.26) {
@@ -871,17 +876,17 @@
       }
     }
 
-    // Draw zone guides
+    // Subtle zone target boxes
     ctx.save();
-    ctx.strokeStyle = "rgba(255,184,77,0.35)";
-    ctx.lineWidth = 2;
-    ctx.setLineDash([8, 6]);
-    ctx.strokeRect(26, 90, 140, 260);
-    ctx.strokeRect(w - 166, 90, 140, 260);
-    ctx.strokeRect(210, 24, 220, 110);
+    ctx.strokeStyle = PAL.woodDark;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.strokeRect(24, 96, 150, 220);
+    ctx.strokeRect(w - 174, 96, 150, 220);
+    ctx.strokeRect(210, 24, 220, 106);
     ctx.restore();
 
-    // Update pots
+    // Update & render flying pixel pots / work bubbles
     for (let i = state.pots.length - 1; i >= 0; i--) {
       const p = state.pots[i];
       p.x += p.vx * dt * 60 * 0.022;
@@ -892,20 +897,13 @@
       }
       p.life -= dt;
 
-      // Draw bubble
-      ctx.save();
-      ctx.fillStyle = p.hit ? "rgba(56,226,178,0.88)" : "rgba(255,107,107,0.92)";
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(p.x - 66, p.y - 24, 132, 48, 999);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.font = "800 15px -apple-system, PingFang SC, sans-serif";
+      // Draw pixel frying pan + speech label
+      PA.drawFryingPan(ctx, p.x - 56, p.y, p.hit ? state.elapsed * 18 : state.elapsed * 4);
+      PA.box(ctx, p.x - 42, p.y - 20, 108, 40, p.hit ? PAL.plantLight : PAL.coral, PAL.ink);
+      ctx.fillStyle = p.hit ? PAL.ink : PAL.cream;
+      ctx.font = "900 14px -apple-system, PingFang SC, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(`🍳 ${p.label}`, p.x, p.y + 6);
-      ctx.restore();
+      ctx.fillText(p.label, p.x + 12, p.y + 5);
 
       if (p.life <= 0 || p.y > h + 40 || p.x < -120 || p.x > w + 120) {
         if (!p.hit) {
@@ -917,84 +915,110 @@
       }
     }
 
+    drawPixelWebcamPiP(18, h - 126, 144, 106, m, "我（挥手）");
+
     $("oppMeterFill").style.width = `${Math.min(100, state.deflects * 7)}%`;
     $("oppMeterVal").textContent = `${state.deflects} 锅`;
     $("playerMeterFill").style.width = `${Math.min(100, (state.deflects / Math.max(1, state.deflects + state.misses)) * 100)}%`;
-    $("playerMeterVal").textContent = `${state.deflects} 飞 / ${state.misses} 砸`;
+    $("playerMeterVal").textContent = `${state.deflects}飞/${state.misses}砸`;
   }
 
+  // ===== GAME 3: 红灯绿灯：偷摸伸懒腰 (Side-View Sunny Office) =====
   function updateStretch(dt, m, w, h) {
     state.lightTimer -= dt;
     if (state.lightTimer <= 0) {
       if (state.light === "green") {
         state.light = "warn";
         state.lightTimer = 0.9;
-        setBanner("🟡 老板好像要回头了！准备定格…", "amber");
+        setBanner("黄灯：老板好像要回头了！快收手…", "amber");
         $("oppBubble").textContent = "（椅子嘎吱响了一声…）";
       } else if (state.light === "warn") {
         state.light = "red";
         state.lightTimer = 2.0 + Math.random() * 1.4;
-        setBanner("🔴 红灯！定格假装认真看文档！", "red");
-        $("oppBubble").textContent = "“盯着你看：进度怎么样了？”";
+        setBanner("红灯！定格假装认真看文档！", "red");
+        $("oppBubble").textContent = "“盯着你：进度怎么样了？”";
         window.sfx.redLight();
       } else {
         state.light = "green";
         state.lightTimer = 3.0 + Math.random() * 1.8;
-        setBanner("🟢 绿灯！快举手伸懒腰偷分！", "green");
-        $("oppBubble").textContent = "（老板背过身泡咖啡去了…）";
+        setBanner("绿灯！趁老板背身快举手伸懒腰！", "green");
+        $("oppBubble").textContent = "（老板背过身泡咖啡…）";
         window.sfx.greenLight();
       }
     }
 
-    // Draw top stretch zone
-    ctx.save();
     const isGreen = state.light === "green";
     const isRed = state.light === "red";
-    ctx.fillStyle = isGreen
-      ? "rgba(56,226,178,0.16)"
-      : isRed
-      ? "rgba(255,71,87,0.18)"
-      : "rgba(255,184,77,0.16)";
-    ctx.fillRect(0, 0, w, h * 0.36);
-    ctx.strokeStyle = isGreen ? "#38e2b2" : isRed ? "#ff4757" : "#ffb84d";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(0, h * 0.36);
-    ctx.lineTo(w, h * 0.36);
-    ctx.stroke();
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "800 18px -apple-system, PingFang SC, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(
-      isGreen ? "举起双手伸懒腰区（挥动得分！）" : isRed ? "立刻静止！别被抓包！" : "快收手装打字！",
-      w / 2,
-      h * 0.22
-    );
-    ctx.restore();
-
     const activeStretch = camera.active ? m.top > 0.2 : state.spaceHeld;
     const movingOnRed = camera.active ? m.overall > 0.24 : state.spaceHeld;
+
+    // Side-view office lighting changes with traffic light!
+    PA.rect(ctx, 0, 0, w, 240, isRed ? "#D8C6C8" : isGreen ? "#F9F0D7" : "#F5E4BA");
+    // Big window
+    PA.box(ctx, 64, 34, 240, 146, isRed ? "#7FA4BA" : PAL.sky, PAL.woodDark);
+    PA.rect(ctx, 68, 38, 232, 34, isRed ? "#9DC0D4" : PAL.skyLight);
+    PA.rect(ctx, 180, 38, 6, 138, PAL.wood);
+    PA.rect(ctx, 0, 240, w, h - 240, isRed ? "#BFAEA2" : PAL.floorA);
+
+    // Big pixel traffic light mounted on the wall
+    PA.box(ctx, 336, 44, 48, 118, PAL.ink, PAL.ink);
+    PA.box(ctx, 346, 56, 28, 28, isRed ? PAL.coral : "#593838", PAL.ink);
+    PA.box(ctx, 346, 90, 28, 28, state.light === "warn" ? PAL.sun : "#594D2D", PAL.ink);
+    PA.box(ctx, 346, 124, 28, 28, isGreen ? PAL.plantLight : "#384E36", PAL.ink);
+
+    // Employee desk on left
+    PA.drawDesk(ctx, 78, 294, 178, 72);
+    PA.drawMonitor(ctx, 108, 240, 62, 46, Math.floor(state.elapsed * 3), PAL.plantLight);
+    PA.drawCoffeeMug(ctx, 198, 276, state.elapsed);
+    PA.drawWorker(ctx, 168, 326, {
+      shirt: PAL.plant,
+      shirtLight: PAL.plantLight,
+      hair: PAL.hairDark,
+      pose: activeStretch ? "stretch" : "type",
+      frame: Math.floor(state.elapsed * 8),
+      facing: 1,
+      scale: 2.3,
+    });
+    if (isGreen && activeStretch) {
+      // Happy yellow sparkles above stretching hands
+      PA.rect(ctx, 136, 212 - (Math.floor(state.elapsed * 8) % 2) * 6, 8, 8, PAL.sun);
+      PA.rect(ctx, 196, 216 + (Math.floor(state.elapsed * 8) % 2) * 6, 8, 8, PAL.sunLight);
+    }
+
+    // Patrolling Boss NPC on right
+    if (isGreen) {
+      state.bossPatrolX += state.bossPatrolDir * dt * 55;
+      if (state.bossPatrolX < 410) state.bossPatrolDir = 1;
+      if (state.bossPatrolX > 560) state.bossPatrolDir = -1;
+    }
+    PA.drawBoss(ctx, state.bossPatrolX, 378, {
+      facing: isRed ? -1 : state.bossPatrolDir,
+      frame: isGreen ? Math.floor(state.elapsed * 6) : 0,
+      scale: 2.5,
+      alert: isRed,
+    });
 
     if (isGreen && activeStretch) {
       state.stretchSeconds += dt;
       state.score += dt * 36;
       state.playerMeter = Math.min(100, state.playerMeter + dt * 45);
       $("hudScore").textContent = Math.round(state.score);
-      if (Math.random() < 0.22) spawnSparks(w * (0.2 + Math.random() * 0.6), 70, "#38e2b2", 3);
+      if (Math.random() < 0.22) spawnSparks(168, 215, PAL.sun, 2);
     } else if (isRed && movingOnRed && state.cooldowns.caught <= 0) {
       state.caughtCount++;
       state.score = Math.max(0, state.score - 25);
       state.oppRage = Math.min(100, state.oppRage + 32);
       state.cooldowns.caught = 1.0;
       $("hudScore").textContent = Math.round(state.score);
-      spawnFloat("抓包! -25", w / 2, h * 0.5, "#ff4757", 36);
-      addFeed("🚨 红灯没定格，被老板盯上了！");
+      spawnFloat("抓包! -25", 180, 175, PAL.coral, 34);
+      addFeed("红灯没定格，被老板盯上了！");
       shakeOpponent();
       window.sfx.caught();
     } else {
       state.playerMeter = Math.max(0, state.playerMeter - dt * 20);
     }
+
+    drawPixelWebcamPiP(w - 162, 18, 144, 106, m, "我（举手）");
 
     $("oppMeterFill").style.width = `${state.oppRage}%`;
     $("oppMeterVal").textContent = `${Math.round(state.oppRage)}%`;
@@ -1002,8 +1026,8 @@
     $("playerMeterVal").textContent = `${state.stretchSeconds.toFixed(1)}s`;
   }
 
+  // ===== GAME 4: 对线降压 (Cozy Lavender Desk & Pixel Breath Ring) =====
   function updateCalm(dt, m, w, h) {
-    // Rotate workplace quotes
     state.quoteTimer -= dt;
     if (state.quoteTimer <= 0) {
       state.quoteIdx = (state.quoteIdx + 1) % CALM_QUOTES.length;
@@ -1012,30 +1036,28 @@
       shakeOpponent();
     }
 
-    // 4-2-4 breath cycle
     state.breathClock += dt;
     const cycle = state.breathClock % 10;
-    let ringRadius = 70;
+    let ringRadius = 64;
     let phaseLabel = "慢吸气";
-    let phaseColor = "#38e2b2";
+    let phaseColor = PAL.plant;
     if (cycle < 4) {
       state.breathPhase = "in";
-      ringRadius = 68 + (cycle / 4) * 58;
+      ringRadius = 56 + (cycle / 4) * 58;
       phaseLabel = `吸气 ${Math.ceil(4 - cycle)}`;
     } else if (cycle < 6) {
       state.breathPhase = "hold";
-      ringRadius = 126;
+      ringRadius = 114;
       phaseLabel = `停顿 ${Math.ceil(6 - cycle)}`;
-      phaseColor = "#ffb84d";
+      phaseColor = PAL.sun;
     } else {
       state.breathPhase = "out";
-      ringRadius = 126 - ((cycle - 6) / 4) * 58;
+      ringRadius = 114 - ((cycle - 6) / 4) * 58;
       phaseLabel = `呼气 ${Math.ceil(10 - cycle)}`;
-      phaseColor = "#9d8cff";
+      phaseColor = PAL.purple;
     }
 
-    // Calm check: stay relaxed & steady (or hold space during exhale)
-    const isCalm = camera.active ? m.center < 0.2 : state.spaceHeld || state.breathPhase !== "out";
+    const isCalm = camera.active ? m.center < 0.2 : (state.spaceHeld || state.breathPhase !== "out");
     if (isCalm) {
       state.calmStreak += dt;
       state.score += dt * 16;
@@ -1049,29 +1071,64 @@
       state.playerMeter = Math.max(0, state.playerMeter - dt * 32);
     }
     $("hudScore").textContent = Math.round(state.score);
-    setBanner(isCalm ? `稳住！${phaseLabel}` : "检测到烦躁晃动！深呼气放松下颌", isCalm ? "green" : "red");
+    setBanner(isCalm ? `稳住心态！${phaseLabel}` : "检测到烦躁晃动！深呼气放松下颌", isCalm ? "green" : "red");
 
-    // Draw breathing ring
+    // Cozy late-afternoon pixel room
+    PA.rect(ctx, 0, 0, w, 240, "#EDE8F8");
+    PA.box(ctx, 44, 38, 190, 128, "#C7BCEB", PAL.woodDark);
+    PA.rect(ctx, 48, 42, 182, 42, "#E4DDF7");
+    PA.rect(ctx, 0, 240, w, h - 240, PAL.floorA);
+    PA.drawPlant(ctx, 560, 260, Math.floor(state.elapsed * 2), 0);
+
+    // Desk, blinking message monitor & steaming coffee
+    PA.drawDesk(ctx, 180, 310, 280, 80);
+    PA.drawMonitor(ctx, 210, 250, 74, 52, Math.floor(state.elapsed * 5), PAL.coralLight);
+    PA.drawCoffeeMug(ctx, 398, 288, state.elapsed * 1.4);
+
+    // Worker sprite reacting to calmness
+    PA.drawWorker(ctx, 326, 336, {
+      shirt: PAL.purple,
+      shirtLight: PAL.purpleLight,
+      hair: PAL.hairBrown,
+      pose: isCalm ? "calm" : "idle",
+      frame: Math.floor(state.elapsed * 4),
+      facing: -1,
+      scale: 2.2,
+      blink: isCalm,
+      sweat: !isCalm,
+      glasses: true,
+    });
+
+    // Stepped concentric pixel breathing ring in upper-center
     ctx.save();
-    ctx.translate(w / 2, h / 2 + 12);
-    ctx.strokeStyle = phaseColor;
-    ctx.lineWidth = 8;
-    ctx.globalAlpha = 0.85;
+    ctx.translate(w / 2, 152);
+    const steps = 16;
+    ctx.fillStyle = PAL.ink;
+    ctx.beginPath();
+    ctx.arc(0, 0, ringRadius + 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = phaseColor;
     ctx.beginPath();
     ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = "rgba(15, 17, 23, 0.5)";
-    ctx.beginPath();
-    ctx.arc(0, 0, Math.max(36, ringRadius - 12), 0, Math.PI * 2);
     ctx.fill();
-
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#fff";
-    ctx.font = "800 22px -apple-system, PingFang SC, sans-serif";
+    ctx.fillStyle = PAL.cream;
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(30, ringRadius - 14), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = PAL.ink;
+    ctx.font = "900 22px -apple-system, PingFang SC, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(phaseLabel, 0, 8);
+    ctx.textBaseline = "middle";
+    ctx.fillText(phaseLabel, 0, 2);
+    // Corner pixel ticks
+    for (let i = 0; i < steps; i++) {
+      if (i % 4 !== 0) continue;
+      const ang = (i / steps) * Math.PI * 2;
+      PA.rect(ctx, Math.cos(ang) * (ringRadius + 10) - 3, Math.sin(ang) * (ringRadius + 10) - 3, 6, 6, PAL.cream);
+    }
     ctx.restore();
+
+    drawPixelWebcamPiP(18, h - 126, 144, 106, m, "我（稳态）");
 
     $("oppMeterFill").style.width = `${Math.round(state.oppRage)}%`;
     $("oppMeterVal").textContent = `${Math.round(state.oppRage)}%`;
@@ -1080,7 +1137,7 @@
   }
 
   function drawFX(dt) {
-    // Sparks
+    // Chunky square pixel sparks
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
       p.x += p.vx;
@@ -1090,16 +1147,10 @@
         state.particles.splice(i, 1);
         continue;
       }
-      ctx.save();
-      ctx.globalAlpha = p.life;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      PA.box(ctx, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s, p.color, PAL.ink);
     }
 
-    // Floating texts
+    // Crisp pixel floating score numbers
     for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
       const ft = state.floatingTexts[i];
       ft.y += ft.vy;
@@ -1110,17 +1161,48 @@
       }
       ctx.save();
       ctx.globalAlpha = ft.life;
-      ctx.font = `900 ${ft.size}px -apple-system, PingFang SC, sans-serif`;
+      ctx.font = `900 ${ft.size}px "Silkscreen", -apple-system, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillStyle = "#000";
-      ctx.fillText(ft.text, ft.x + 2, ft.y + 2);
+      ctx.fillStyle = PAL.ink;
+      ctx.fillText(ft.text, ft.x + 3, ft.y + 3);
       ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, ft.x, ft.y);
       ctx.restore();
     }
   }
 
-  // ----- Finish & Twist Reveal -----
+  // ----- Result Slip & Celebration Animation -----
+  function startCelebrateAnim() {
+    const c = $("resultCelebrateCanvas");
+    const cx = c.getContext("2d");
+    const start = performance.now();
+    const tick = (ts) => {
+      if (state.view !== "viewResult") return;
+      const t = (ts - start) / 1000;
+      const f = Math.floor(t * 6);
+      cx.imageSmoothingEnabled = false;
+      cx.clearRect(0, 0, c.width, c.height);
+      // Confetti pixels
+      for (let i = 0; i < 6; i++) {
+        const px = 8 + ((i * 7 + f * 3) % 34);
+        const py = 4 + ((i * 9 + f * 4) % 24);
+        cx.fillStyle = [PAL.coral, PAL.sun, PAL.plant, PAL.purple][i % 4];
+        cx.fillRect(px, py, 2, 2);
+      }
+      PA.drawWorker(cx, 24, 42, {
+        shirt: state.gameId === "punch" ? PAL.coral : state.gameId === "blame" ? PAL.sun : state.gameId === "stretch" ? PAL.plant : PAL.purple,
+        shirtLight: PAL.cream,
+        pose: "cheer",
+        frame: f,
+        blush: true,
+        scale: 1,
+      });
+      state.celebrateAnimId = requestAnimationFrame(tick);
+    };
+    cancelAnimationFrame(state.celebrateAnimId);
+    state.celebrateAnimId = requestAnimationFrame(tick);
+  }
+
   function finishGame() {
     state.running = false;
     cancelAnimationFrame(state.rafId);
@@ -1135,26 +1217,28 @@
     if (cfg.id === "punch") {
       headline = `你刚暴揍了老板 ${state.hits} 拳！`;
       emojiRow = "🥊" + "💥".repeat(Math.min(5, Math.max(1, Math.floor(state.hits / 6)))) + "🔥";
-      stats = [`出拳 ${state.hits} 次`, `得分 ${Math.round(state.score)}`, `估测活动 35s`];
+      stats = [`出拳 ${state.hits} 次`, `活动 35s`];
       state.shareText = `我刚在「工位续命游乐场」暴揍老板 ${state.hits} 拳 ${emojiRow}，击败 ${pct}% 的带薪摸鱼党，顺手松开了斜方肌。`;
     } else if (cfg.id === "blame") {
       headline = `你成功顶飞了 ${state.deflects} 口锅！`;
       emojiRow = "🍳" + "🛡️".repeat(Math.min(5, Math.max(1, Math.floor(state.deflects / 2)))) + "✨";
-      stats = [`甩飞 ${state.deflects} 锅`, `失误 ${state.misses} 次`, `得分 ${Math.round(state.score)}`];
+      stats = [`甩飞 ${state.deflects} 锅`, `失误 ${state.misses} 次`];
       state.shareText = `我刚在「甩锅大作战」顶飞了 ${state.deflects} 口锅 ${emojiRow}，击败 ${pct}% 的打工人！`;
     } else if (cfg.id === "stretch") {
       headline = `你偷摸伸了 ${state.stretchSeconds.toFixed(1)} 秒懒腰！`;
       emojiRow = "🟢🙆".repeat(Math.min(3, Math.max(1, Math.floor(state.stretchSeconds / 3)))) + (state.caughtCount ? "🚨" : "😎");
-      stats = [`偷伸 ${state.stretchSeconds.toFixed(1)}s`, `被抓 ${state.caughtCount} 次`, `得分 ${Math.round(state.score)}`];
+      stats = [`偷伸 ${state.stretchSeconds.toFixed(1)}s`, `被抓 ${state.caughtCount} 次`];
       state.shareText = `我在老板眼皮底下偷伸了 ${state.stretchSeconds.toFixed(1)} 秒懒腰 ${emojiRow}，击败 ${pct}% 的打工人！`;
     } else {
-      headline = `你扛住了 ${state.quoteIdx + 1} 轮画饼没破防！`;
-      emojiRow = "🌬️😌🧘✨".slice(0, 8);
-      stats = [`冷静 ${state.calmStreak.toFixed(1)}s`, `得分 ${Math.round(state.score)}`, `对抗 ${state.quoteIdx + 1} 轮`];
+      headline = `扛住了 ${state.quoteIdx + 1} 轮画饼没破防！`;
+      emojiRow = "🌬️😌🧘✨";
+      stats = [`冷静 ${state.calmStreak.toFixed(1)}s`, `对抗 ${state.quoteIdx + 1} 轮`];
       state.shareText = `我刚在「对线降压」硬扛了 ${state.quoteIdx + 1} 轮画饼没破防 ${emojiRow}，击败 ${pct}% 的打工人！`;
     }
 
-    $("resultBadge").textContent = `🏆 ${cfg.title} · 结算`;
+    $("resultBadge").textContent = `CLEAR · ${cfg.title}`;
+    $("resultTitleBadge").textContent = cfg.workerTitle;
+    $("resultScoreBig").textContent = Math.round(state.score);
     $("resultHeadline").textContent = headline;
     $("resultSub").textContent = `击败了今日 ${pct}% 的带薪摸鱼党`;
     $("shareEmojiRow").textContent = emojiRow;
@@ -1165,14 +1249,43 @@
       .join("");
 
     showView("viewResult");
+    PA.hydrateIcons($("viewResult"));
+    startCelebrateAnim();
   }
 
   // ----- Genki 90s Cooldown Player -----
+  function startGenkiSpriteAnim() {
+    const c = $("genkiSpriteCanvas");
+    const cx = c.getContext("2d");
+    const tick = (ts) => {
+      if (state.view !== "viewGenki") return;
+      const moves = GAMES[state.gameId || "punch"].genkiMoves;
+      const mv = moves[state.genkiStep];
+      const f = Math.floor(ts / 350);
+      cx.imageSmoothingEnabled = false;
+      cx.clearRect(0, 0, c.width, c.height);
+      PA.drawDesk(cx, 12, 34, 40, 12);
+      PA.drawWorker(cx, 32, 44, {
+        shirt: PAL.plant,
+        shirtLight: PAL.plantLight,
+        pose: mv.pose || "stretch",
+        frame: f,
+        scale: 1,
+        blush: true,
+        blink: mv.pose === "calm",
+      });
+      state.genkiAnimId = requestAnimationFrame(tick);
+    };
+    cancelAnimationFrame(state.genkiAnimId);
+    state.genkiAnimId = requestAnimationFrame(tick);
+  }
+
   function openGenkiCooldown() {
     state.genkiStep = 0;
     state.genkiPaused = false;
     loadGenkiStep(0);
     showView("viewGenki");
+    startGenkiSpriteAnim();
     clearInterval(state.genkiTimerId);
     state.genkiTimerId = setInterval(tickGenki, 1000);
   }
@@ -1182,7 +1295,6 @@
     state.genkiStep = Math.max(0, Math.min(moves.length - 1, idx));
     const mv = moves[state.genkiStep];
     state.genkiSecLeft = mv.sec;
-    $("genkiVisual").textContent = mv.emoji;
     $("genkiMoveName").textContent = mv.name;
     $("genkiMoveTip").textContent = mv.tip;
     $("btnGenkiToggle").textContent = state.genkiPaused ? "继续" : "暂停";
@@ -1210,7 +1322,6 @@
       } else {
         clearInterval(state.genkiTimerId);
         window.sfx.win();
-        $("genkiVisual").textContent = "🎉";
         $("genkiMoveName").textContent = "90 秒工位重启完成！";
         $("genkiMoveTip").textContent = "肩背是不是轻快了一点？这就是 Genki 想陪你每天做的最小单位轻活动。";
         $("genkiTimer").textContent = "DONE";
@@ -1221,20 +1332,64 @@
     }
   }
 
-  // ----- Event Wiring -----
-  document.querySelectorAll(".game-card").forEach((card) => {
-    card.addEventListener("click", () => openMatchmaking(card.dataset.game));
+  // ----- Wire Lobby Zones (Hover + Mobile Tap Preview) -----
+  document.querySelectorAll(".zone-anchor").forEach((anchor) => {
+    const id = anchor.dataset.game;
+    anchor.addEventListener("mouseenter", () => window.OfficeLobby.setHovered(id));
+    anchor.addEventListener("mouseleave", () => window.OfficeLobby.setHovered(null));
+    anchor.addEventListener("focusin", () => window.OfficeLobby.setHovered(id));
+    anchor.addEventListener("focusout", () => window.OfficeLobby.setHovered(null));
+
+    const plaque = anchor.querySelector(".zone-plaque");
+    plaque.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = anchor.classList.contains("open");
+      document.querySelectorAll(".zone-anchor").forEach((z) => z.classList.remove("open"));
+      if (!wasOpen) {
+        anchor.classList.add("open");
+        window.OfficeLobby.setHovered(id);
+      } else {
+        openMatchmaking(id);
+      }
+    });
   });
 
-  $("btnHome").onclick = () => { stopGame(true); clearInterval(state.genkiTimerId); };
-  $("btnCancelMatch").onclick = () => { clearTimeout(state.matchTimerId); showView("viewLobby"); };
+  document.querySelectorAll("[data-start-game]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".zone-anchor").forEach((z) => z.classList.remove("open"));
+      openMatchmaking(btn.dataset.startGame);
+    });
+  });
+
+  document.addEventListener("click", () => {
+    if (state.view === "viewLobby") {
+      document.querySelectorAll(".zone-anchor").forEach((z) => z.classList.remove("open"));
+      window.OfficeLobby.setHovered(null);
+    }
+  });
+
+  // ----- Common Controls -----
+  $("btnHome").onclick = () => {
+    stopGame(false);
+    clearInterval(state.genkiTimerId);
+    clearTimeout(state.matchTimerId);
+    wipeTo(() => showView("viewLobby"));
+  };
+  $("btnCancelMatch").onclick = () => {
+    clearTimeout(state.matchTimerId);
+    wipeTo(() => showView("viewLobby"));
+  };
   $("btnExitArena").onclick = () => stopGame(true);
   $("btnEnableAndStart").onclick = () => startGame(true);
   $("btnFallbackStart").onclick = () => startGame(false);
   $("btnPlayAgain").onclick = () => openMatchmaking(state.gameId);
-  $("btnBackToLobby").onclick = () => showView("viewLobby");
+  $("btnBackToLobby").onclick = () => wipeTo(() => showView("viewLobby"));
   $("btnOpenGenki").onclick = openGenkiCooldown;
-  $("btnCloseGenki").onclick = () => { clearInterval(state.genkiTimerId); showView("viewLobby"); };
+  $("btnCloseGenki").onclick = () => {
+    clearInterval(state.genkiTimerId);
+    wipeTo(() => showView("viewLobby"));
+  };
   $("btnGenkiPrev").onclick = () => loadGenkiStep(state.genkiStep - 1);
   $("btnGenkiNext").onclick = () => loadGenkiStep(state.genkiStep + 1);
   $("btnGenkiToggle").onclick = () => {
@@ -1256,7 +1411,8 @@
 
   $("btnMute").onclick = () => {
     const muted = window.sfx.toggleMute();
-    $("btnMute").textContent = muted ? "🔇" : "🔊";
+    $("muteIcon").setAttribute("data-pixel-icon", muted ? "mute" : "sound");
+    PA.hydrateIcons($("btnMute"));
   };
 
   $("sensitivitySlider").oninput = (e) => camera.setSensitivity(e.target.value);
@@ -1270,9 +1426,9 @@
       const img = new Image();
       img.src = reader.result;
       state.customFaceImg = img;
-      $("matchOppAvatar").innerHTML = `<img src="${reader.result}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;" />`;
+      $("matchOppAvatar").innerHTML = `<img src="${reader.result}" style="width:42px;height:42px;border:2px solid #382d32;object-fit:cover;" />`;
       $("matchOppName").textContent = "自定义老板（本地）";
-      showToast("头像已仅在本地加载，开局会贴在对面玩家的脸上！");
+      showToast("头像已仅在本地加载，开局会戴在对面玩家脸上！");
       renderMaskOptions();
     };
     reader.readAsDataURL(file);
@@ -1287,7 +1443,7 @@
     }
   };
 
-  // Keyboard fallbacks
+  // Keyboard controls
   window.addEventListener("keydown", (e) => {
     if (!state.running) return;
     if (e.code === "KeyA" && state.gameId === "punch") triggerPunch("left");
@@ -1304,5 +1460,9 @@
     if (e.code === "Space") state.spaceHeld = false;
   });
 
+  // Boot!
+  PA.hydrateIcons();
   updateCameraBadge();
+  window.OfficeLobby.init($("officeCanvas"));
+  window.OfficeLobby.start();
 })();
